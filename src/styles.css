@@ -153,11 +153,12 @@
     border-color: var(--color-border);
   }
 
+  html,
   body {
-    background-color: var(--color-background);
+    background-color: #122b5e;
     color: var(--color-foreground);
+    overscroll-behavior-y: none;
   }
-}
 
 /* Gradiente azul animado suave e contínuo */
 @keyframes gradient-pan {
