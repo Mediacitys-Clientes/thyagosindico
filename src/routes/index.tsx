@@ -1,23 +1,144 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BadgeCheck, BookOpen, Building2, Gavel, GraduationCap, Handshake, MessageCircle, MonitorPlay, Printer, Users, Wrench, Clock } from "lucide-react";
+import photo from "@/assets/thyago-correia.jpg.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const WHATS = "https://wa.me/5582991130106?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Curso%20S%C3%ADndico%20Profissional";
+const BIO = "https://bio.site/CURSOSINDICO";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Curso Síndico Profissional | Thyago Correia" },
+      { name: "description", content: "Aprenda gestão condominial na prática: 100% online, reconhecido pelo MEC, com a metodologia do Prof. Sérgio Craveiro." },
+      { property: "og:title", content: "Curso Síndico Profissional | Thyago Correia" },
+      { property: "og:description", content: "Gestão condominial na prática, 100% online e reconhecido pelo MEC." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const stats = [
+  { icon: GraduationCap, label: "Turmas formadas", value: "+1.200" },
+  { icon: Users, label: "Alunos cadastrados", value: "+36.000" },
+  { icon: MonitorPlay, label: "Aulas atualizadas", value: "Online" },
+  { icon: BadgeCheck, label: "Ensino prático", value: "100%" },
+];
+const topics = [
+  { icon: Building2, t: "Administração", d: "Rotinas, orçamento, prestação de contas e gestão financeira do condomínio." },
+  { icon: Gavel, t: "Legislação", d: "Código Civil, convenção, regimento interno e responsabilidades do síndico." },
+  { icon: Wrench, t: "Manutenção", d: "Planejamento preventivo, fornecedores e conservação do patrimônio." },
+  { icon: Handshake, t: "Conflitos", d: "Mediação entre moradores, assembleias e comunicação eficiente." },
+  { icon: BadgeCheck, t: "Posicionamento profissional", d: "Como se apresentar ao mercado e atuar como síndico profissional." },
+  { icon: Users, t: "Conquista de clientes", d: "Dicas práticas para fechar contratos com novos condomínios." },
+];
+const perks = [
+  { icon: MonitorPlay, t: "100% on-line", d: "Estude de onde estiver, no seu ritmo." },
+  { icon: Clock, t: "Vídeo aulas gravadas", d: "Aulas atualizadas para otimizar seu tempo." },
+  { icon: Printer, t: "Material para impressão", d: "Apostilas didáticas para praticar." },
+  { icon: BookOpen, t: "Metodologia pioneira", d: "Desenvolvida pelo Prof. Sérgio Craveiro." },
+];
+
+function Cta({ className = "" }: { className?: string }) {
+  return (
+    <a href={WHATS} target="_blank" rel="noreferrer" className={`inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-display text-lg font-extrabold uppercase tracking-wide text-accent-foreground shadow-[var(--shadow-accent)] transition-transform hover:scale-105 ${className}`}>
+      <MessageCircle className="h-5 w-5" /> Matricule-se
+    </a>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="overflow-x-hidden bg-background font-sans text-foreground">
+      <section className="relative bg-[image:var(--gradient-hero)] text-primary-foreground">
+        <div className="absolute -right-40 top-0 hidden h-full w-[55%] rounded-l-[50%] bg-accent md:block" />
+        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-6 pt-14 md:grid-cols-2 md:pt-20">
+          <div className="pb-14 md:pb-24">
+            <span className="inline-block rounded-2xl bg-accent px-6 py-2 font-display text-2xl font-extrabold">CURSO</span>
+            <h1 className="mt-4 font-display text-5xl font-black leading-[0.95] sm:text-7xl">
+              SÍNDICO<br /><span className="text-accent">PROFISSIONAL</span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg">
+              Aprenda <b>gestão condominial</b> na prática: administração, legislação, manutenção, conflitos e <b>posicionamento profissional</b>.
+            </p>
+            <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
+              {stats.map((s) => (
+                <div key={s.label} className="flex items-center gap-3 rounded-full border border-primary-foreground/60 px-4 py-2">
+                  <s.icon className="h-6 w-6 shrink-0 text-accent" />
+                  <div className="min-w-0 leading-tight">
+                    <div className="text-[10px] uppercase opacity-80">{s.label}</div>
+                    <div className="font-display font-extrabold">{s.value}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Cta />
+              <span className="text-sm opacity-90">Metodologia do <b>Prof. Sérgio Craveiro</b></span>
+            </div>
+          </div>
+          <div className="relative flex justify-center">
+            <img src={photo.url} alt="Thyago Correia" fetchPriority="high" width={366} height={872} className="relative z-10 mb-10 max-h-[520px] w-auto rounded-t-[200px] rounded-b-3xl border-4 border-primary-foreground object-cover shadow-2xl" />
+            <div className="absolute bottom-8 left-0 z-20 grid h-28 w-28 place-items-center rounded-full border-4 border-accent bg-secondary text-center font-display text-xs font-bold">
+              <div>RECONHECIDO PELO<div className="text-3xl font-black">MEC</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="text-center font-display text-3xl font-black text-primary sm:text-4xl">Como funciona o curso</h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {perks.map((p) => (
+            <div key={p.t} className="rounded-3xl border-b-4 border-accent bg-muted p-6">
+              <p.icon className="h-10 w-10 text-accent" />
+              <h3 className="mt-4 font-display text-lg font-extrabold text-primary">{p.t}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-primary py-20 text-primary-foreground">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="font-display text-3xl font-black sm:text-4xl">O que você vai <span className="text-accent">aprender</span></h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {topics.map((t) => (
+              <div key={t.t} className="rounded-2xl bg-primary-foreground/10 p-6">
+                <div className="grid h-12 w-12 place-items-center rounded-xl bg-accent"><t.icon className="h-6 w-6" /></div>
+                <h3 className="mt-4 font-display text-lg font-extrabold">{t.t}</h3>
+                <p className="mt-1 text-sm opacity-85">{t.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2">
+        <div className="rounded-3xl bg-muted p-8">
+          <div className="text-xs font-bold uppercase tracking-widest text-accent">Realização</div>
+          <h3 className="mt-2 font-display text-3xl font-black text-primary">Thyago Correia</h3>
+          <p className="mt-1 font-semibold">& Síndicos Profissionais</p>
+          <p className="mt-4 text-muted-foreground">Referência em síndicos profissionais, Thyago Correia traz a experiência do dia a dia da gestão condominial para preparar você para atuar com segurança no mercado.</p>
+        </div>
+        <div className="rounded-3xl bg-secondary p-8 text-secondary-foreground">
+          <div className="text-xs font-bold uppercase tracking-widest text-accent">Professor</div>
+          <h3 className="mt-2 font-display text-3xl font-black">Sérgio Craveiro</h3>
+          <p className="mt-4 opacity-90">Criador da metodologia pioneira do curso, que une teoria, legislação e prática para formar síndicos preparados para o mercado.</p>
+        </div>
+      </section>
+
+      <section className="bg-accent px-6 py-16 text-center text-accent-foreground">
+        <h2 className="font-display text-3xl font-black sm:text-5xl">Comece hoje sua carreira de síndico profissional</h2>
+        <p className="mt-4 text-lg">Fale agora pelo WhatsApp: <b className="font-display">82 99113.0106</b></p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <a href={WHATS} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-display text-lg font-extrabold uppercase text-primary-foreground transition-transform hover:scale-105"><MessageCircle className="h-5 w-5" /> Falar no WhatsApp</a>
+          <a href={BIO} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border-2 border-accent-foreground px-8 py-4 font-display font-bold">bio.site/CURSOSINDICO</a>
+        </div>
+      </section>
+
+      <footer className="bg-secondary py-6 text-center text-sm text-secondary-foreground">© Thyago Correia & Síndicos Profissionais · Curso Síndico Profissional</footer>
+    </main>
   );
 }
