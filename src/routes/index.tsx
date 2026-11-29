@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, BookOpen, Building2, Gavel, GraduationCap, Handshake, MessageCircle, MonitorPlay, Printer, Users, Wrench, Clock } from "lucide-react";
-import photo from "@/assets/thyago-correia.jpg.asset.json";
+import { BannerSlideshow } from "@/components/BannerSlideshow";
 
 const WHATS = "https://wa.me/5582991130106?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Curso%20S%C3%ADndico%20Profissional";
 const BIO = "https://bio.site/CURSOSINDICO";
@@ -78,11 +78,8 @@ function Index() {
               <span className="text-sm opacity-90">Metodologia do <b>Prof. Sérgio Craveiro</b></span>
             </div>
           </div>
-          <div className="relative flex justify-center">
-            <img src={photo.url} alt="Thyago Correia" fetchPriority="high" width={366} height={872} className="relative z-10 mb-10 max-h-[520px] w-auto rounded-t-[200px] rounded-b-3xl border-4 border-primary-foreground object-cover shadow-2xl" />
-            <div className="absolute bottom-8 left-0 z-20 grid h-28 w-28 place-items-center rounded-full border-4 border-accent bg-secondary text-center font-display text-xs font-bold">
-              <div>RECONHECIDO PELO<div className="text-3xl font-black">MEC</div></div>
-            </div>
+          <div className="relative flex justify-center md:pb-10">
+            <BannerSlideshow />
           </div>
         </div>
       </section>
