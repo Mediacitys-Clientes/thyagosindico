@@ -37,11 +37,23 @@ export function Navbar() {
     >
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6">
         {/* Logo à esquerda */}
-        <a
-          href="#"
-          className="font-display text-lg font-black tracking-tight text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          THYAGO <span className="text-accent">CORREIA</span>
+        <a href="#" className="group flex flex-col leading-none">
+          <div className="flex items-center gap-1.5 font-display text-base font-bold tracking-wider text-white sm:text-lg">
+            <span>THYAGO</span>
+            <span
+              style={{
+                background: "linear-gradient(135deg, #fbbf24 0%, #fb923c 50%, #f97316 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+              className="font-extrabold"
+            >
+              CORREIA
+            </span>
+          </div>
+          <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.25em] text-white/75">
+            Síndico Profissional
+          </span>
         </a>
 
         {/* Menu desktop e botão mobile permanecem à direita */}
