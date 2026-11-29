@@ -19,33 +19,82 @@ export function BannerSlideshow() {
   }, []);
   useEffect(() => {
     if (!playing || n < 2) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % n), 5000);
+    const id = setInterval(() => setIndex((i) => (i + 1) % n), 7000);
     return () => clearInterval(id);
   }, [playing, n]);
 
-  const go = (i: number) => { setPlaying(false); setIndex((i + n) % n); };
+  const go = (i: number) => {
+    setPlaying(false);
+    setIndex((i + n) % n);
+  };
 
   return (
-    <section aria-label="Banners do curso" className="relative z-10 mb-10 aspect-square w-full max-w-[460px] overflow-hidden rounded-3xl border-4 border-primary-foreground bg-secondary shadow-2xl">
-      {banners.map((b, i) => (
-        <img key={b.src} src={b.src} alt={b.alt} width={1179} height={1179}
-          fetchPriority={i === 0 ? "high" : "auto"} loading={i === 0 ? "eager" : "lazy"}
-          aria-hidden={i !== index}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`} />
-      ))}
+    <div className="relative z-10 mb-10 flex w-full max-w-[460px] flex-col items-center">
+      {/* Moldura quadrada do banner */}
+      <section
+        aria-label="Banners do curso"
+        className="relative aspect-square w-full overflow-hidden rounded-3xl border-4 border-primary-foreground bg-secondary shadow-2xl"
+      >
+        {banners.map((b, i) => (
+          <img
+            key={b.src}
+            src={b.src}
+            alt={b.alt}
+            width={1179}
+            height={1179}
+            fetchPriority={i === 0 ? "high" : "auto"}
+            loading={i === 0 ? "eager" : "lazy"}
+            aria-hidden={i !== index}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+              i === index ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
+      </section>
+
+      {/* Controles posicionados logo abaixo do slide */}
       {n > 1 && (
-        <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-2">
-          <button type="button" aria-label="Banner anterior" onClick={() => go(index - 1)} className="grid h-8 w-8 place-items-center rounded-full bg-secondary/80 text-secondary-foreground"><ChevronLeft className="h-4 w-4" /></button>
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            aria-label="Banner anterior"
+            onClick={() => go(index - 1)}
+            className="grid h-8 w-8 place-items-center rounded-full bg-primary-foreground/20 text-primary-foreground transition-colors hover:bg-primary-foreground/30"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
           {banners.map((b, i) => (
-            <button key={b.src} type="button" aria-label={`Ir para banner ${i + 1}`} onClick={() => go(i)}
-              className={`h-2.5 rounded-full transition-all ${i === index ? "w-6 bg-accent" : "w-2.5 bg-primary-foreground/80"}`} />
+            <button
+              key={b.src}
+              type="button"
+              aria-label={`Ir para banner ${i + 1}`}
+              onClick={() => go(i)}
+              className={`h-2.5 rounded-full transition-all ${
+                i === index ? "w-6 bg-accent" : "w-2.5 bg-primary-foreground/60"
+              }`}
+            />
           ))}
-          <button type="button" aria-label="Próximo banner" onClick={() => go(index + 1)} className="grid h-8 w-8 place-items-center rounded-full bg-secondary/80 text-secondary-foreground"><ChevronRight className="h-4 w-4" /></button>
-          <button type="button" aria-label={playing ? "Pausar banners" : "Reproduzir banners"} onClick={() => setPlaying((p) => !p)} className="grid h-8 w-8 place-items-center rounded-full bg-secondary/80 text-secondary-foreground">
+
+          <button
+            type="button"
+            aria-label="Próximo banner"
+            onClick={() => go(index + 1)}
+            className="grid h-8 w-8 place-items-center rounded-full bg-primary-foreground/20 text-primary-foreground transition-colors hover:bg-primary-foreground/30"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            aria-label={playing ? "Pausar banners" : "Reproduzir banners"}
+            onClick={() => setPlaying((p) => !p)}
+            className="grid h-8 w-8 place-items-center rounded-full bg-primary-foreground/20 text-primary-foreground transition-colors hover:bg-primary-foreground/30"
+          >
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </button>
         </div>
       )}
-    </section>
+    </div>
   );
 }
