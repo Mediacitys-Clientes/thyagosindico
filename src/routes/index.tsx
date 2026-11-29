@@ -6,6 +6,7 @@ import {
   Gavel,
   GraduationCap,
   Handshake,
+  Instagram, // <-- Adicione esta linha
   MessageCircle,
   MonitorPlay,
   Printer,
@@ -215,12 +216,15 @@ function Index() {
             <MessageCircle className="h-5 w-5" /> Falar no WhatsApp
           </a>
           <a
-            href={BIO}
+            href="https://www.instagram.com/thyagocorreia"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center rounded-full border-2 border-accent-foreground px-8 py-4 font-display font-bold"
+            style={{
+              background: "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
+            }}
+            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-display text-lg font-bold text-white shadow-xl transition-transform hover:scale-105"
           >
-            bio.site/CURSOSINDICO
+            <Instagram className="h-5 w-5" /> @thyagocorreia
           </a>
         </div>
       </section>
