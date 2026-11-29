@@ -229,8 +229,82 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-secondary py-6 text-center text-sm text-secondary-foreground">
-        © Thyago Correia & Síndicos Profissionais · Curso Síndico Profissional
+      <footer className="border-t border-primary-foreground/15 bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+          <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+            {/* Coluna 1: Marca & Descrição */}
+            <div className="sm:col-span-2">
+              <a href="#" className="font-display text-2xl font-black tracking-tight">
+                THYAGO <span className="text-accent">CORREIA</span>
+              </a>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-primary-foreground/70">
+                Curso Síndico Profissional
+              </p>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/80">
+                Capacitação prática e 100% online em gestão condominial. Aprenda administração, legislação, manutenção,
+                mediação de conflitos e como conquistar clientes.
+              </p>
+            </div>
+
+            {/* Coluna 2: Links rápidos */}
+            <div>
+              <h3 className="font-display text-xs font-bold uppercase tracking-widest text-accent">Navegação</h3>
+              <ul className="mt-4 space-y-2 text-sm text-primary-foreground/80">
+                <li>
+                  <a href="#como-funciona" className="transition-colors hover:text-accent">
+                    Como funciona
+                  </a>
+                </li>
+                <li>
+                  <a href="#conteudo" className="transition-colors hover:text-accent">
+                    O que você vai aprender
+                  </a>
+                </li>
+                <li>
+                  <a href="#sobre" className="transition-colors hover:text-accent">
+                    Instrutores
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Coluna 3: Contato & Redes */}
+            <div>
+              <h3 className="font-display text-xs font-bold uppercase tracking-widest text-accent">Atendimento</h3>
+              <ul className="mt-4 space-y-3 text-sm text-primary-foreground/80">
+                <li>
+                  <a
+                    href={WHATS}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0 text-accent" />
+                    <span>(82) 99113-0106</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/thyagocorreia"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+                  >
+                    <Instagram className="h-4 w-4 shrink-0 text-accent" />
+                    <span>@thyagocorreia</span>
+                  </a>
+                </li>
+                <li className="text-xs text-primary-foreground/60">Online em todo o Brasil</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Barra inferior de direitos */}
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/70 sm:flex-row">
+            <p>© {new Date().getFullYear()} Thyago Correia & Síndicos Profissionais - Todos os direitos reservados.</p>
+            <p className="opacity-80">Metodologia Prof. Sérgio Craveiro · Reconhecido pelo MEC</p>
+          </div>
+        </div>
       </footer>
     </main>
   );
