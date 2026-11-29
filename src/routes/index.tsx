@@ -86,13 +86,12 @@ function Index() {
     <main className="overflow-x-hidden bg-background font-sans text-foreground">
       <Navbar />
       <section className="relative bg-[image:var(--gradient-hero)] text-primary-foreground">
-        <div className="absolute -right-40 top-0 hidden h-full w-[55%] rounded-l-[50%] bg-accent md:block" />
-        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-6 pt-14 md:grid-cols-2 md:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-6 pt-14 md:grid-cols-2 md:pt-20">
           <div className="min-w-0 pb-14 md:pb-24">
             <span className="inline-block rounded-2xl bg-accent px-6 py-2 font-display text-2xl font-extrabold">
               CURSO
             </span>
-            <h1 className="mt-4 font-display text-4xl font-black leading-[0.95] sm:text-6xl md:text-7xl">
+            <h1 className="mt-4 font-display text-4xl font-black leading-[0.95] sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
               SÍNDICO
               <br />
               <span className="text-accent">PROFISSIONAL</span>
