@@ -198,8 +198,12 @@ function Index() {
           </p>
         </div>
       </section>
-
-      <section className="bg-accent px-6 py-16 text-center text-accent-foreground">
+      <section
+        style={{
+          background: "linear-gradient(135deg, #9a3412 0%, #ea580c 50%, #7c2d12 100%)",
+        }}
+        className="px-6 py-16 text-center text-accent-foreground shadow-inner"
+      >
         <h2 className="font-display text-3xl font-black sm:text-5xl">
           Comece hoje sua carreira de síndico profissional
         </h2>
