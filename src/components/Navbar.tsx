@@ -31,24 +31,64 @@ export function Navbar() {
   }, []);
 
   return (
-    <header hidden={!visible} className="fixed inset-x-0 top-0 z-40 border-b border-primary-foreground/20 bg-primary/80 font-sans text-primary-foreground backdrop-blur-md">
-      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-end px-6">
-        <nav aria-label="Menu principal" className="hidden items-center gap-6 md:flex">
-          {navLinks.map((link) => (
-            <Button key={link.href} asChild variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent">
-              <a href={link.href}>{link.label}</a>
-            </Button>
-          ))}
-        </nav>
-        <Button type="button" variant="ghost" size="icon" className="h-11 w-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
+    <header
+      hidden={!visible}
+      className="fixed inset-x-0 top-0 z-40 border-b border-primary-foreground/20 bg-primary/80 font-sans text-primary-foreground backdrop-blur-md"
+    >
+      // src/components/Navbar.tsx (Linha 35)
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6">
+        {/* Logo à esquerda */}
+        <a
+          href="#"
+          className="font-display text-lg font-black tracking-tight text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          THYAGO <span className="text-accent">CORREIA</span>
+        </a>
+
+        {/* Menu desktop e botão mobile permanecem à direita */}
+        <div className="flex items-center gap-4">
+          <nav aria-label="Menu principal" className="hidden items-center gap-6 md:flex">
+            {navLinks.map((link) => (
+              <Button
+                key={link.href}
+                asChild
+                variant="ghost"
+                className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent"
+              >
+                <a href={link.href}>{link.label}</a>
+              </Button>
+            ))}
+          </nav>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-11 w-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent md:hidden"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
+        </div>
       </div>
       {open && (
-        <nav id="mobile-navigation" aria-label="Menu do celular" className="flex flex-col gap-2 border-t border-primary-foreground/20 px-6 py-4 md:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label="Menu do celular"
+          className="flex flex-col gap-2 border-t border-primary-foreground/20 px-6 py-4 md:hidden"
+        >
           {navLinks.map((link) => (
-            <Button key={link.href} asChild variant="ghost" className="h-11 justify-start text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent">
-              <a href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
+            <Button
+              key={link.href}
+              asChild
+              variant="ghost"
+              className="h-11 justify-start text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent"
+            >
+              <a href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
             </Button>
           ))}
         </nav>
