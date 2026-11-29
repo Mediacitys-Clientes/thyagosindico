@@ -29,7 +29,7 @@ export function BannerSlideshow() {
   };
 
   return (
-    <div className="relative z-10 mb-10 flex w-full max-w-[460px] flex-col items-center">
+    <div className="relative z-10 mb-10 flex w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[440px] flex-col items-center">
       {/* Moldura quadrada do banner */}
       <section
         aria-label="Banners do curso"
