@@ -84,15 +84,6 @@ export function BannerSlideshow() {
           >
             <ChevronRight className="h-4 w-4" />
           </button>
-
-          <button
-            type="button"
-            aria-label={playing ? "Pausar banners" : "Reproduzir banners"}
-            onClick={() => setPlaying((p) => !p)}
-            className="grid h-8 w-8 place-items-center rounded-full bg-primary-foreground/20 text-primary-foreground transition-colors hover:bg-primary-foreground/30"
-          >
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          </button>
         </div>
       )}
     </div>
