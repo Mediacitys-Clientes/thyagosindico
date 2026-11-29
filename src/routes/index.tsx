@@ -86,7 +86,7 @@ function Index() {
   return (
     <main className="overflow-x-hidden bg-background font-sans text-foreground">
       <Navbar />
-      <section className="relative bg-[image:var(--gradient-hero)] text-primary-foreground">
+      <section className="relative bg-animated-blue text-primary-foreground">
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-6 pt-14 md:grid-cols-2 md:pt-20">
           <div className="min-w-0 pb-14 md:pb-24">
             <span className="inline-block rounded-2xl bg-accent px-6 py-2 font-display text-2xl font-extrabold">
