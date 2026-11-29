@@ -298,7 +298,7 @@ function Index() {
                     <span>@thyagocorreia</span>
                   </a>
                 </li>
-                <li className="text-xs text-primary-foreground/60">Online em todo o Brasil</li>
+                <li className="text-xs text-primary-foreground/60">{"\n"}</li>
               </ul>
             </div>
           </div>
