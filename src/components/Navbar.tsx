@@ -35,7 +35,6 @@ export function Navbar() {
       hidden={!visible}
       className="fixed inset-x-0 top-0 z-40 border-b border-primary-foreground/20 bg-primary/80 font-sans text-primary-foreground backdrop-blur-md"
     >
-      // src/components/Navbar.tsx (Linha 35)
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6">
         {/* Logo à esquerda */}
         <a
