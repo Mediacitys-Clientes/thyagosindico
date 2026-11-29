@@ -158,3 +158,28 @@
     color: var(--color-foreground);
   }
 }
+
+/* Gradiente azul animado suave e contínuo */
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-animated-blue {
+  background: linear-gradient(125deg, #122b5e 0%, #1e4b9b 30%, #153877 60%, #1d4694 100%) !important;
+  background-size: 240% 240% !important;
+  animation: gradient-pan 18s ease infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-animated-blue {
+    animation: none !important;
+  }
+}
