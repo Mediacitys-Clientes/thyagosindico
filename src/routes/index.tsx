@@ -14,6 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import { BannerSlideshow } from "@/components/BannerSlideshow";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const WHATS =
   "https://wa.me/5582991130106?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Curso%20S%C3%ADndico%20Profissional";
@@ -140,20 +141,39 @@ function Index() {
 
       <section className="bg-primary py-20 text-primary-foreground">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-display text-3xl font-black sm:text-4xl">
-            O que você vai <span className="text-accent">aprender</span>
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {topics.map((t) => (
-              <div key={t.t} className="rounded-2xl bg-primary-foreground/10 p-6">
-                <div className="grid h-12 w-12 place-items-center rounded-xl bg-accent">
-                  <t.icon className="h-6 w-6" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-extrabold">{t.t}</h3>
-                <p className="mt-1 text-sm opacity-85">{t.d}</p>
-              </div>
-            ))}
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <h2 className="font-display text-3xl font-black sm:text-4xl">
+              O que você vai <span className="text-accent">aprender</span>
+            </h2>
           </div>
+
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="relative mt-10 w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {topics.map((t) => (
+                <CarouselItem key={t.t} className="pl-4 sm:basis-1/2 lg:basis-1/3">
+                  <div className="flex h-full flex-col rounded-2xl bg-primary-foreground/10 p-6">
+                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-accent">
+                      <t.icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-extrabold">{t.t}</h3>
+                    <p className="mt-2 text-sm opacity-85">{t.d}</p>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+
+            {/* Setas de navegação responsivas */}
+            <div className="mt-6 flex justify-center gap-3">
+              <CarouselPrevious className="static translate-y-0 border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground" />
+              <CarouselNext className="static translate-y-0 border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground" />
+            </div>
+          </Carousel>
         </div>
       </section>
 
