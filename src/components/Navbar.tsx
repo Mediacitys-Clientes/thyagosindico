@@ -32,6 +32,7 @@ export function Navbar() {
 
   return (
     <header
+      aria-hidden={!visible}
       className={`fixed inset-x-0 top-0 z-40 border-b border-primary-foreground/20 bg-primary/80 font-sans text-primary-foreground backdrop-blur-md transition-all duration-300 ${
         visible ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-2"
       }`}
