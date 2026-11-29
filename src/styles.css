@@ -159,6 +159,7 @@
     color: var(--color-foreground);
     overscroll-behavior-y: none;
   }
+} /* <--- Adicionar esta chave aqui para fechar o @layer base */
 
 /* Gradiente azul animado suave e contínuo */
 @keyframes gradient-pan {
