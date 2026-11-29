@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep scroll-dependent navigation in the client-side Navbar component, with section anchors on the landing page, so scroll state does not affect SSR or create separate routes for page sections.

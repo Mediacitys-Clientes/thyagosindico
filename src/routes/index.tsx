@@ -14,6 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import { BannerSlideshow } from "@/components/BannerSlideshow";
+import { Navbar } from "@/components/Navbar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const WHATS =
@@ -83,6 +84,7 @@ function Cta({ className = "" }: { className?: string }) {
 function Index() {
   return (
     <main className="overflow-x-hidden bg-background font-sans text-foreground">
+      <Navbar />
       <section className="relative bg-[image:var(--gradient-hero)] text-primary-foreground">
         <div className="absolute -right-40 top-0 hidden h-full w-[55%] rounded-l-[50%] bg-accent md:block" />
         <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-6 pt-14 md:grid-cols-2 md:pt-20">
@@ -126,7 +128,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section id="como-funciona" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
         <h2 className="text-center font-display text-3xl font-black text-primary sm:text-4xl">Como funciona o curso</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map((p) => (
@@ -139,7 +141,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-primary py-20 text-primary-foreground">
+      <section id="conteudo" className="scroll-mt-20 bg-primary py-20 text-primary-foreground">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="font-display text-3xl font-black sm:text-4xl">
@@ -177,7 +179,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2">
+      <section id="sobre" className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-6 py-20 md:grid-cols-2">
         <div className="rounded-3xl bg-muted p-8">
           <div className="text-xs font-bold uppercase tracking-widest text-accent">Realização</div>
           <h3 className="mt-2 font-display text-3xl font-black text-primary">Thyago Correia</h3>
