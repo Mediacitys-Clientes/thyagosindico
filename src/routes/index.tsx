@@ -64,7 +64,7 @@ const topics = [
   { icon: Users, t: "Conquista de clientes", d: "Dicas práticas para fechar contratos com novos condomínios." },
 ];
 const perks = [
-  { icon: MonitorPlay, t: "100% on-line", d: "Estude de onde estiver, no seu ritmo." },
+  { icon: MonitorPlay, t: "100% online", d: "Estude de onde estiver, no seu ritmo." },
   { icon: Clock, t: "Vídeo aulas gravadas", d: "Aulas atualizadas para otimizar seu tempo." },
   { icon: Printer, t: "Material para impressão", d: "Apostilas didáticas para praticar." },
   { icon: BookOpen, t: "Metodologia pioneira", d: "Desenvolvida pelo Prof. Sérgio Craveiro." },
@@ -209,7 +209,7 @@ function Index() {
           Comece hoje sua carreira de síndico profissional
         </h2>
         <p className="mt-4 text-lg">
-          Fale agora pelo WhatsApp: <b className="font-display">82 99113.0106</b>
+          Fale agora pelo WhatsApp: <b className="font-display">(82)99113-0106</b>
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a
