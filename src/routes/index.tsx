@@ -243,7 +243,7 @@ function Index() {
                 <img
                   src={logoCompleta.url}
                   alt="Thyago Correia — Gestão Profissional de Condomínios"
-                  className="mx-auto mb-8 h-auto w-56 max-w-full sm:mx-0"
+                  className="mx-auto mb-12 h-auto w-44 max-w-full sm:mx-0"
                 />
               </a>
               <p className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/70">
