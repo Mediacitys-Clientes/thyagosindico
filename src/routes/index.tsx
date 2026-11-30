@@ -239,14 +239,14 @@ function Index() {
           <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
             {/* Coluna 1: Marca & Descrição */}
             <div className="sm:col-span-2">
-              <a href="#" aria-label="Thyago Correia, voltar ao início">
+              <a href="#" aria-label="Thyago Correia, voltar ao início" className="block">
                 <img
                   src={logoCompleta.url}
                   alt="Thyago Correia — Gestão Profissional de Condomínios"
-                  className="h-auto w-56 max-w-full"
+                  className="mx-auto mb-4 h-auto w-56 max-w-full sm:mx-0"
                 />
               </a>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-primary-foreground/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/70">
                 Curso Síndico Profissional
               </p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/80">
