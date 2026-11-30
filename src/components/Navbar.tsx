@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoMarca from "@/assets/logo-thyago-correia-marca.png.asset.json";
 
 const navLinks = [
   { label: "Como funciona", href: "#como-funciona" },
@@ -39,23 +40,8 @@ export function Navbar() {
     >
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6">
         {/* Logo à esquerda */}
-        <a href="#" className="group flex flex-col leading-none">
-          <div className="flex items-center gap-1.5 font-display text-base font-bold tracking-wider text-white sm:text-lg">
-            <span>THYAGO</span>
-            <span
-              style={{
-                background: "linear-gradient(135deg, #fbbf24 0%, #fb923c 50%, #f97316 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-              className="font-extrabold"
-            >
-              CORREIA
-            </span>
-          </div>
-          <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.25em] text-white/75">
-            Síndico Profissional
-          </span>
+        <a href="#" aria-label="Thyago Correia, voltar ao início" className="flex items-center">
+          <img src={logoMarca.url} alt="Thyago Correia" className="h-9 w-auto sm:h-11" />
         </a>
 
         {/* Menu desktop e botão mobile permanecem à direita */}

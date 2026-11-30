@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { BannerSlideshow } from "@/components/BannerSlideshow";
 import { Navbar } from "@/components/Navbar";
+import logoCompleta from "@/assets/logo-thyago-correia.png.asset.json";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const WHATS =
@@ -238,10 +239,14 @@ function Index() {
           <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
             {/* Coluna 1: Marca & Descrição */}
             <div className="sm:col-span-2">
-              <a href="#" className="font-display text-2xl font-black tracking-tight">
-                THYAGO <span className="text-accent">CORREIA</span>
+              <a href="#" aria-label="Thyago Correia, voltar ao início">
+                <img
+                  src={logoCompleta.url}
+                  alt="Thyago Correia — Gestão Profissional de Condomínios"
+                  className="h-auto w-56 max-w-full"
+                />
               </a>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-primary-foreground/70">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-primary-foreground/70">
                 Curso Síndico Profissional
               </p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/80">
